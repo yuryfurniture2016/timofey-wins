@@ -354,24 +354,42 @@ model-viewer::part(default-progress-mask) { display: none; }
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
   gap: 20px;
   padding: 19px;
-  align-items: center;
   background: #e8e8e8;
 }
 .gift-card-art {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
   margin: 0;
-  padding: 8px;
-  background: #fff;
-  border: 1px solid #bbb;
-  text-align: center;
+  padding: 13px 8px 16px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 60%, #657582, transparent 72%),
+    repeating-linear-gradient(135deg, #303843 0 2px, #2b3340 2px 6px);
+  border: 1px solid #384657;
 }
-.gift-card-art img { width: min(100%, 205px); margin: 0 auto 6px; }
-.gift-card-art figcaption { color: #505050; font-size: .75rem; }
+.gift-card-art::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 42%;
+  z-index: -1;
+  background: repeating-conic-gradient(#171d27 0% 25%, #303c49 0% 50%) 0 0 / 40px 24px;
+  mask-image: linear-gradient(transparent, #000 70%);
+}
+.gift-card-art img {
+  width: min(100%, 214px);
+  filter: drop-shadow(0 11px 9px #070a1090);
+}
 .gift-card-art.first-visit { animation: card-in .43s ease-out both; }
 @keyframes card-in {
   from { opacity: .55; transform: perspective(550px) rotateY(-25deg) translateY(6px); }
   to { opacity: 1; transform: perspective(550px) rotateY(0) translateY(0); }
 }
 .clerk-window {
+  display: flex;
+  flex-direction: column;
   border: 1px solid #3b526b;
   background: #fff;
 }
@@ -382,17 +400,25 @@ model-viewer::part(default-progress-mask) { display: none; }
   background: #3b526b;
   color: #fff;
 }
+.clerk-gift-accent {
+  display: block;
+  width: min(calc(100% - 22px), 292px);
+  margin: 10px auto 0;
+}
+.clerk-gift-accent img { width: 100%; }
 .clerk-content {
+  flex: 1;
   display: grid;
   grid-template-columns: auto 1fr;
   align-items: center;
   gap: 12px;
-  padding: 13px;
+  padding: 4px 13px 13px;
 }
 .clerk-portrait { position: relative; width: clamp(95px, 13vw, 143px); }
 .admin-badge { position: absolute; right: 2%; bottom: 10%; width: 22px; }
 .clerk-line { font-size: .875rem; font-weight: bold; line-height: 1.4; margin: 0 0 12px; }
 .redeem-hint { font-size: .8125rem; margin: 0 0 4px; color: #454c59; }
+.clerk-content .button { font-weight: bold; }
 
 .retro-strip {
   border-top: 1px solid #fff;
@@ -457,7 +483,7 @@ model-viewer::part(default-progress-mask) { display: none; }
   .gift-grid button img { width: 57px; height: 48px; }
   .panel-title { padding-inline: 8px; }
   .gift-desk { grid-template-columns: 1fr; gap: 12px; padding: 10px; }
-  .gift-card-art { width: 100%; }
+  .gift-card-art img { width: min(100%, 174px); }
   .retro-strip { padding: 13px 11px; }
   .page-footer { padding: 10px; }
 }
