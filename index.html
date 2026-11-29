@@ -87,7 +87,7 @@
           </div>
 
           <div id="model-panel" hidden>
-            <dialog class="viewer-shell" id="viewer-shell" open aria-labelledby="gift-title">
+            <dialog class="viewer-shell" id="viewer-shell" open aria-label="3D-просмотр">
               <div class="viewer-topbar">
                 <div class="model-switch" role="group" aria-label="Выбрать 3D-модель">
                   <button class="button button-metal" type="button" data-gift="shoes" aria-pressed="false">Тапки</button>
@@ -99,6 +99,7 @@
               <div class="view-stage" id="view-stage" data-state="idle">
                 <model-viewer id="viewer" camera-controls touch-action="pan-y"
                   disable-tap interaction-prompt="none" loading="eager"
+                  a11y='{"interaction-prompt":"Поворачивай модель мышью, касанием или клавишами со стрелками."}'
                   environment-image="neutral" shadow-intensity="0.55" shadow-softness="0.9"
                   rotation-per-second="12deg" auto-rotate-delay="1200"></model-viewer>
                 <img class="view-poster" id="view-poster" width="600" height="600" alt="">

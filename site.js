@@ -230,6 +230,7 @@ function selectGift(key) {
     link.textContent = `Скачать GLB · ${gift.size}`;
   }
   poster.src = `./assets/posters/${key}.webp`;
+  shell.setAttribute('aria-label', `3D-просмотр «${gift.name}»`);
   viewer.setAttribute('alt', `3D-модель «${gift.name}»`);
   loadModel(key);
 }
