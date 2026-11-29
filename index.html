@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#171921">
+  <meta name="description" content="Персональное вручение для Тимофея. Три подарка в 3D и Roblox Gift Card.">
+  <title>Timofey Awards</title>
+  <link rel="icon" href="./assets/emblem.png" type="image/png">
+  <link rel="stylesheet" href="./site.css">
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <div class="masthead">
+        <div class="wordmark">
+          <img src="./assets/emblem.png" width="36" height="36" alt="">
+          <span>Timofey <strong>Awards</strong></span>
+        </div>
+        <picture class="masthead-blinkie">
+          <source media="(prefers-reduced-motion: reduce)" srcset="./assets/frames/blinkiesCafe-H9.png">
+          <img src="./blinkiesCafe-H9.gif" width="600" height="80" alt="">
+        </picture>
+      </div>
+      <img class="obc-banner" src="./2010_%2526_2011_OBCBanner.webp" width="900" height="195" alt="Ретро-баннер Roblox OBC">
+    </header>
+
+    <main id="content">
+      <section class="intro" aria-labelledby="congratulations">
+        <div class="intro-copy">
+          <h1 id="congratulations">
+            <picture class="name-art">
+              <source media="(prefers-reduced-motion: reduce)" srcset="./assets/frames/cooltext520035381446348.png">
+              <img src="./cooltext520035381446348.gif" width="355" height="111" alt="Тимофей,">
+            </picture>
+            <span>это тебе!</span>
+          </h1>
+          <p>Поздравляем! Для тебя три подарка в 3D и подарочная карта Roblox.</p>
+          <button class="button button-primary" type="button" id="open-gifts" aria-controls="collection" aria-expanded="false">
+            <span class="gift-icon" aria-hidden="true"></span> Открыть подарки
+          </button>
+        </div>
+        <div class="hero-display" aria-hidden="true">
+          <div class="hero-plinth"></div>
+          <div class="hero-renders">
+            <img class="hero-shoes" src="./assets/posters/shoes.webp" width="600" height="600" alt="">
+            <img class="hero-head" src="./assets/posters/head.webp" width="600" height="600" alt="">
+            <img class="hero-suit" src="./assets/posters/suit.webp" width="600" height="600" alt="">
+          </div>
+          <picture class="hero-trophy">
+            <source media="(prefers-reduced-motion: reduce)" srcset="./assets/frames/UZQGSVZNLPACDO32FS5BZVX4OCQTKCL7.png">
+            <img src="./UZQGSVZNLPACDO32FS5BZVX4OCQTKCL7.gif" width="266" height="200" alt="">
+          </picture>
+          <picture class="hero-sticker">
+            <source media="(prefers-reduced-motion: reduce)" srcset="./assets/frames/NEQSHTHPRHDQ4A4QVCJFHF3WMSFN4RMB.png">
+            <img src="./NEQSHTHPRHDQ4A4QVCJFHF3WMSFN4RMB.gif" width="100" height="104" alt="">
+          </picture>
+        </div>
+      </section>
+
+      <section class="collection" id="collection" aria-labelledby="collection-title" hidden>
+        <h2 class="section-title" id="collection-title">Подарки</h2>
+        <div class="gift-grid" role="group" aria-label="Выбрать подарок">
+          <button type="button" data-gift="shoes" aria-pressed="false" aria-controls="gift-panel">
+            <img src="./assets/posters/shoes.webp" width="600" height="600" alt="">
+            <span>Тапки</span>
+          </button>
+          <button type="button" data-gift="head" aria-pressed="false" aria-controls="gift-panel">
+            <img src="./assets/posters/head.webp" width="600" height="600" alt="">
+            <span>Башка</span>
+          </button>
+          <button type="button" data-gift="suit" aria-pressed="false" aria-controls="gift-panel">
+            <img src="./assets/posters/suit.webp" width="600" height="600" alt="">
+            <span>Костюмчик</span>
+          </button>
+          <button type="button" data-gift="card" aria-pressed="false" aria-controls="gift-panel">
+            <span class="card-icon" aria-hidden="true"><i></i></span>
+            <span>Roblox Gift Card</span>
+          </button>
+        </div>
+
+        <section id="gift-panel" class="gift-panel" aria-labelledby="gift-title" hidden>
+          <div class="panel-title">
+            <h3 id="gift-title"></h3>
+            <a class="button button-metal" id="download" rel="noopener" hidden></a>
+          </div>
+
+          <div id="model-panel" hidden>
+            <dialog class="viewer-shell" id="viewer-shell" open aria-labelledby="gift-title">
+              <div class="viewer-topbar">
+                <div class="model-switch" role="group" aria-label="Выбрать 3D-модель">
+                  <button class="button button-metal" type="button" data-gift="shoes" aria-pressed="false">Тапки</button>
+                  <button class="button button-metal" type="button" data-gift="head" aria-pressed="false">Башка</button>
+                  <button class="button button-metal" type="button" data-gift="suit" aria-pressed="false">Костюмчик</button>
+                </div>
+                <button class="button button-metal close-viewer" type="button" id="close-viewer" aria-label="Закрыть увеличенный просмотр">×</button>
+              </div>
+              <div class="view-stage" id="view-stage" data-state="idle">
+                <model-viewer id="viewer" camera-controls touch-action="pan-y"
+                  disable-tap interaction-prompt="none" loading="eager"
+                  environment-image="neutral" shadow-intensity="0.55" shadow-softness="0.9"
+                  rotation-per-second="12deg" auto-rotate-delay="1200"></model-viewer>
+                <img class="view-poster" id="view-poster" width="600" height="600" alt="">
+                <div class="view-feedback">
+                  <p id="view-status" role="status"></p>
+                  <button type="button" class="button button-metal" id="retry" hidden>Повторить</button>
+                </div>
+              </div>
+              <div class="viewer-controls" role="group" aria-label="Управление просмотром">
+                <button class="button button-metal" id="reset-view" type="button" disabled>Сбросить вид</button>
+                <button class="button button-metal" id="auto-rotate" type="button" aria-pressed="false">Автовращение</button>
+                <button class="button button-primary expand-viewer" id="expand-viewer" type="button">На весь экран</button>
+                <a class="button button-metal modal-download" id="modal-download" rel="noopener"></a>
+              </div>
+            </dialog>
+            <p class="gestures">Проведи в сторону, чтобы повернуть. Щипок приближает, два пальца вместе смещают модель.</p>
+          </div>
+
+          <div class="gift-desk" id="gift-card" hidden>
+            <div class="gift-card-art" aria-hidden="true">
+              <span class="card-logo"><i></i></span>
+              <strong>Roblox<br>Gift Card</strong>
+              <span class="card-stripe"></span>
+            </div>
+            <div class="clerk-window">
+              <div class="window-title">Окошко выдачи</div>
+              <div class="clerk-content">
+                <img src="./assets/clerk.png" width="84" height="96" alt="Дежурный полицейский">
+                <div>
+                  <p class="clerk-line">Для получения кода обратитесь к администрации</p>
+                  <p class="redeem-hint">Когда получите код</p>
+                  <a class="button button-metal" href="https://www.roblox.com/redeem" target="_blank" rel="noopener noreferrer">Активировать на Roblox</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <aside class="retro-strip" aria-label="Ретро-баннеры">
+        <picture class="retro-banner">
+          <source media="(prefers-reduced-motion: reduce)" srcset="./assets/frames/KAYCLZDJCU3GYOAF6CSBFKK75JSVOBR2.png">
+          <img src="./KAYCLZDJCU3GYOAF6CSBFKK75JSVOBR2.gif" width="468" height="60" loading="lazy" alt="Самый весёлый сайт">
+        </picture>
+        <picture class="retro-button">
+          <source media="(prefers-reduced-motion: reduce)" srcset="./assets/frames/88_31freedownloads.png">
+          <img src="./88_31freedownloads.gif" width="88" height="31" loading="lazy" alt="Free downloads">
+        </picture>
+      </aside>
+    </main>
+
+    <footer class="page-footer">
+      <div class="web-badges" aria-label="Значки старого интернета">
+        <img src="./alienow.gif" width="88" height="31" loading="lazy" alt="The Truth Now!">
+        <picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/frames/colorfulgirl.png"><img src="./colorfulgirl.gif" width="88" height="31" loading="lazy" alt="Together"></picture>
+        <picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/frames/csnation2.png"><img src="./csnation2.gif" width="88" height="31" loading="lazy" alt="CS Nation"></picture>
+        <picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/frames/ilovehorror.png"><img src="./ilovehorror.gif" width="88" height="31" loading="lazy" alt="I love horror"></picture>
+        <img src="./internet-roadkill.gif" width="88" height="31" loading="lazy" alt="Internet Roadkill">
+        <img src="./web11badge.gif" width="88" height="31" loading="lazy" alt="Web 1.1">
+      </div>
+      <label class="motion-control">
+        <input type="checkbox" id="static-mode">
+        <span>Статичный режим</span>
+      </label>
+    </footer>
+  </div>
+</body>
+</html>
