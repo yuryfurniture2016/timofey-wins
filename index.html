@@ -6,22 +6,19 @@
   <meta name="theme-color" content="#171921">
   <meta name="description" content="Персональное вручение для Тимофея. Три подарка в 3D и Roblox Gift Card.">
   <title>Timofey Awards</title>
-  <link rel="icon" href="./assets/emblem.png" type="image/png">
-  <link rel="stylesheet" href="./site.css">
-  <script type="module" src="./site.js"></script>
+  <link rel="icon" href="./roblox-favicon.png" type="image/png">
+  <link rel="stylesheet" href="./site.css?v=2">
+  <script type="module" src="./site.js?v=2"></script>
 </head>
 <body>
   <div class="page">
     <header class="site-header">
       <div class="masthead">
-        <div class="wordmark">
-          <img src="./assets/emblem.png" width="36" height="36" alt="">
-          <span>Timofey <strong>Awards</strong></span>
-        </div>
         <picture class="masthead-blinkie">
           <source media="(prefers-reduced-motion: reduce)" srcset="./assets/frames/blinkiesCafe-H9.png">
-          <img src="./blinkiesCafe-H9.gif" width="600" height="80" alt="">
+          <img src="./blinkiesCafe-H9.gif" width="600" height="80" alt="Timofey">
         </picture>
+        <img class="masthead-gift" src="./assets/retro/crimson-gift.png" width="75" height="92" alt="">
       </div>
       <img class="obc-banner" src="./2010_%2526_2011_OBCBanner.webp" width="900" height="195" alt="Ретро-баннер Roblox OBC">
     </header>
@@ -38,16 +35,20 @@
           </h1>
           <p>Поздравляем! Для тебя три подарка в 3D и подарочная карта Roblox.</p>
           <button class="button button-primary" type="button" id="open-gifts" aria-controls="collection" aria-expanded="false">
-            <span class="gift-icon" aria-hidden="true"></span> Открыть подарки
+            Открыть подарки
           </button>
         </div>
         <div class="hero-display" aria-hidden="true">
           <div class="hero-plinth"></div>
           <div class="hero-renders">
             <img class="hero-shoes" src="./assets/posters/shoes.webp" width="600" height="600" alt="">
-            <img class="hero-head" src="./assets/posters/head.webp" width="600" height="600" alt="">
+            <img class="hero-head" src="./assets/posters/head.webp?v=2" width="600" height="600" alt="">
             <img class="hero-suit" src="./assets/posters/suit.webp" width="600" height="600" alt="">
           </div>
+          <picture class="hero-noob">
+            <source media="(prefers-reduced-motion: reduce)" srcset="./assets/frames/noob-needs-robux-roblox.png">
+            <img src="./noob-needs-robux-roblox.gif" width="640" height="486" alt="">
+          </picture>
           <picture class="hero-trophy">
             <source media="(prefers-reduced-motion: reduce)" srcset="./assets/frames/UZQGSVZNLPACDO32FS5BZVX4OCQTKCL7.png">
             <img src="./UZQGSVZNLPACDO32FS5BZVX4OCQTKCL7.gif" width="266" height="200" alt="">
@@ -67,7 +68,7 @@
             <span>Тапки</span>
           </button>
           <button type="button" data-gift="head" aria-pressed="false" aria-controls="gift-panel">
-            <img src="./assets/posters/head.webp" width="600" height="600" alt="">
+            <img src="./assets/posters/head.webp?v=2" width="600" height="600" alt="">
             <span>Башка</span>
           </button>
           <button type="button" data-gift="suit" aria-pressed="false" aria-controls="gift-panel">
@@ -75,7 +76,7 @@
             <span>Костюмчик</span>
           </button>
           <button type="button" data-gift="card" aria-pressed="false" aria-controls="gift-panel">
-            <span class="card-icon" aria-hidden="true"><i></i></span>
+            <img src="./assets/retro/game-card.png" width="420" height="420" alt="">
             <span>Roblox Gift Card</span>
           </button>
         </div>
@@ -119,15 +120,17 @@
           </div>
 
           <div class="gift-desk" id="gift-card" hidden>
-            <div class="gift-card-art" aria-hidden="true">
-              <span class="card-logo"><i></i></span>
-              <strong>Roblox<br>Gift Card</strong>
-              <span class="card-stripe"></span>
-            </div>
+            <figure class="gift-card-art">
+              <img src="./assets/retro/game-card.png" width="420" height="420" alt="Синяя Roblox Game Card из каталога 2010 года">
+              <figcaption>Историческая иллюстрация карты</figcaption>
+            </figure>
             <div class="clerk-window">
               <div class="window-title">Окошко выдачи</div>
               <div class="clerk-content">
-                <img src="./assets/clerk.png" width="84" height="96" alt="Дежурный полицейский">
+                <div class="clerk-portrait">
+                  <img src="./noFilter.webp" width="720" height="720" alt="Администратор Roblox с Ban Hammer">
+                  <img class="admin-badge" src="./d9f66953c7a13ca95d37ee70c189ff09.webp" width="494" height="527" alt="Значок администратора">
+                </div>
                 <div>
                   <p class="clerk-line">Для получения кода обратитесь к администрации</p>
                   <p class="redeem-hint">Когда получите код</p>
@@ -148,22 +151,33 @@
           <source media="(prefers-reduced-motion: reduce)" srcset="./assets/frames/88_31freedownloads.png">
           <img src="./88_31freedownloads.gif" width="88" height="31" loading="lazy" alt="Free downloads">
         </picture>
+        <picture class="retro-banner retro-banner-small">
+          <source media="(prefers-reduced-motion: reduce)" srcset="./assets/frames/Y4HDLPZE6QCONYNS2G3VOTOFUYNQUPPT.png">
+          <img src="./Y4HDLPZE6QCONYNS2G3VOTOFUYNQUPPT.gif" width="307" height="108" loading="lazy" alt="">
+        </picture>
+        <picture class="retro-button">
+          <source media="(prefers-reduced-motion: reduce)" srcset="./assets/frames/BZENMR7QSPHYRBFC3NHBZDNQPCKG73BW.png">
+          <img src="./BZENMR7QSPHYRBFC3NHBZDNQPCKG73BW.gif" width="120" height="60" loading="lazy" alt="Чёрным по белому">
+        </picture>
       </aside>
     </main>
 
     <footer class="page-footer">
       <div class="web-badges" aria-label="Значки старого интернета">
+        <img class="retro-logo" src="./roblox-favicon.png" width="32" height="32" loading="lazy" alt="Старый логотип Roblox">
         <img src="./alienow.gif" width="88" height="31" loading="lazy" alt="The Truth Now!">
         <picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/frames/colorfulgirl.png"><img src="./colorfulgirl.gif" width="88" height="31" loading="lazy" alt="Together"></picture>
         <picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/frames/csnation2.png"><img src="./csnation2.gif" width="88" height="31" loading="lazy" alt="CS Nation"></picture>
         <picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/frames/ilovehorror.png"><img src="./ilovehorror.gif" width="88" height="31" loading="lazy" alt="I love horror"></picture>
         <img src="./internet-roadkill.gif" width="88" height="31" loading="lazy" alt="Internet Roadkill">
         <img src="./web11badge.gif" width="88" height="31" loading="lazy" alt="Web 1.1">
+        <picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/frames/CNKDXM2Q3SZO5LH7WQ5E23WIAHHQFDX7.png"><img src="./CNKDXM2Q3SZO5LH7WQ5E23WIAHHQFDX7.gif" width="67" height="15" loading="lazy" alt="Sweetie"></picture>
       </div>
       <label class="motion-control">
         <input type="checkbox" id="static-mode">
         <span>Статичный режим</span>
       </label>
+      <small class="parody-note">Неофициальная пародийная страница.</small>
     </footer>
   </div>
 </body>

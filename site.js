@@ -1,7 +1,13 @@
 const releases = 'https://github.com/yuryfurniture2016/timofey-wins/releases/download/v.1.pipiska';
 const gifts = {
   shoes: { name: 'Тапки', file: 'tapochki.glb', size: '142,5 МБ', orbit: '21deg 68deg 105%' },
-  head: { name: 'Башка', file: 'head.of.glb', size: '150,9 МБ', orbit: '13deg 84deg 105%' },
+  head: {
+    name: 'Башка',
+    preview: './head%20of-optimized.glb',
+    file: 'head.of.glb',
+    size: '150,9 МБ',
+    orbit: '13deg 84deg 105%',
+  },
   suit: {
     name: 'Костюмчик',
     file: 'tripo_pbr_model_fa3e3faf-ad8b-4a44-81b9-c98f3c1d707a_meshopt.5.glb',
@@ -82,24 +88,26 @@ function revealCollection(visit = false) {
 
 let selection;
 let activeLoad;
-let decoding = Promise.resolve();
+let modelJob = Promise.resolve();
 let viewerModule;
-let displayURL;
 let cardVisited = false;
 let rotationEnabled = !motion.matches;
 let lockedScroll;
 const activePointers = new Set();
-const modelCache = new Map();
 
 function ensureViewer() {
   if (!viewerModule) {
     window.ModelViewerElement = {
       meshoptDecoderLocation: new URL('./assets/vendor/meshopt_decoder.js', import.meta.url).href,
     };
-    viewerModule = import('./assets/vendor/model-viewer.min.js').catch((error) => {
-      viewerModule = undefined;
-      throw error;
-    });
+    viewerModule = import('./assets/vendor/model-viewer.min.js')
+      .then(() => {
+        customElements.get('model-viewer').modelCacheSize = 0;
+      })
+      .catch((error) => {
+        viewerModule = undefined;
+        throw error;
+      });
   }
   return viewerModule;
 }
@@ -132,18 +140,14 @@ function resetView() {
 }
 
 function attachModel(url) {
-  if (displayURL === url && viewer.loaded) return Promise.resolve();
-
   return new Promise((resolve, reject) => {
     const onLoad = (event) => {
       if (event.detail.url !== url) return;
       cleanup();
-      displayURL = url;
       resolve();
     };
     const onError = (event) => {
       cleanup();
-      displayURL = undefined;
       reject(event.detail?.sourceError || new Error('The 3D viewer failed to load'));
     };
     function cleanup() {
@@ -156,48 +160,51 @@ function attachModel(url) {
   });
 }
 
-async function getModelURL(key, signal, refresh) {
-  const cached = modelCache.get(key);
-  if (cached && !refresh) return cached;
+async function clearViewer() {
+  if (viewer.src == null) return;
+  viewer.src = null;
+  await viewer.updateComplete;
+}
 
-  const response = await fetch(`./assets/models/${key}.glb`, {
+async function getModelURL(key, signal, refresh) {
+  const path = gifts[key].preview ?? `./assets/models/${key}.glb`;
+  const response = await fetch(new URL(path, import.meta.url), {
     signal,
     cache: refresh ? 'reload' : 'default',
   });
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   const blob = await response.blob();
   signal.throwIfAborted();
-  const url = URL.createObjectURL(blob);
-  if (cached) URL.revokeObjectURL(cached);
-  modelCache.set(key, url);
-  return url;
+  return URL.createObjectURL(blob);
 }
 
-async function loadModel(key, refresh = false) {
+function loadModel(key, refresh = false) {
   const controller = new AbortController();
   activeLoad = controller;
   const { signal } = controller;
-  setStage('loading', 'Загружаем 3D-модель…');
-  try {
-    const [, url] = await Promise.all([ensureViewer(), getModelURL(key, signal, refresh)]);
-    // The shared viewer finishes any decode it has already started before it
-    // switches sources. Only the current selection can change the panel state.
-    const job = decoding.then(async () => {
+  setStage('loading', key === 'head' ? 'Загружаем 3D-модель (84 МБ)…' : 'Загружаем 3D-модель…');
+  // Serialize decoding and release the outgoing model before downloading its replacement.
+  modelJob = modelJob.then(async () => {
+    signal.throwIfAborted();
+    await clearViewer();
+    await ensureViewer();
+    signal.throwIfAborted();
+    const url = await getModelURL(key, signal, refresh);
+    try {
       signal.throwIfAborted();
       await attachModel(url);
-      signal.throwIfAborted();
-      if (viewer.updateComplete) await viewer.updateComplete;
       signal.throwIfAborted();
       resetView();
       await viewer.updateComplete;
       signal.throwIfAborted();
       setStage('ready', 'Модель готова');
-    });
-    decoding = job.catch(() => {});
-    await job;
-  } catch {
+    } finally {
+      URL.revokeObjectURL(url);
+      if (signal.aborted) await clearViewer();
+    }
+  }).catch(() => {
     if (!signal.aborted) setStage('error', 'Не удалось открыть 3D-модель.');
-  }
+  });
 }
 
 function selectGift(key) {
@@ -217,6 +224,7 @@ function selectGift(key) {
   downloads[0].hidden = key === 'card';
 
   if (key === 'card') {
+    modelJob = modelJob.then(clearViewer);
     syncRotation();
     if (!cardVisited) {
       giftCard.querySelector('.gift-card-art').classList.add('first-visit');
@@ -229,7 +237,7 @@ function selectGift(key) {
     link.href = `${releases}/${gift.file}`;
     link.textContent = `Скачать GLB · ${gift.size}`;
   }
-  poster.src = `./assets/posters/${key}.webp`;
+  poster.src = key === 'head' ? './assets/posters/head.webp?v=2' : `./assets/posters/${key}.webp`;
   shell.setAttribute('aria-label', `3D-просмотр «${gift.name}»`);
   viewer.setAttribute('alt', `3D-модель «${gift.name}»`);
   loadModel(key);
@@ -291,7 +299,6 @@ window.addEventListener('blur', () => {
 });
 viewer.addEventListener('error', (event) => {
   if (event.detail?.type === 'webglcontextlost' && stage.dataset.state === 'ready') {
-    displayURL = undefined;
     setStage('error', '3D-просмотр прервался.');
   }
 });
